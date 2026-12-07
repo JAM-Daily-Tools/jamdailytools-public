@@ -34,7 +34,9 @@ ${alternateLinks}
   <meta property="og:description" content="${description}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="${canonical}">
-  <meta name="theme-color" content="#4f46e5">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11131f" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EJAM%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="/styles.css">
   <script src="/site.js" defer></script>
@@ -51,13 +53,6 @@ function header(localeKey) {
   const locale = locales[localeKey];
   return `<header class="site-header">
   <a class="brand" data-local-link href="${localHref(locale, "landing")}"><span class="logo" aria-hidden="true">JAM</span><span class="brand-name">JAM Daily Tools</span></a>
-  <nav class="nav" aria-label="${locale.labels.primaryNavigation}">
-    <a data-local-link href="${localHref(locale, "landing", "#products")}">${locale.labels.products}</a>
-    <a data-local-link href="${localHref(locale, "landing", "#about")}">${locale.labels.about}</a>
-    <a data-local-link href="${localHref(locale, "privacy")}">${locale.labels.privacy}</a>
-    <a data-local-link href="${localHref(locale, "terms")}">${locale.labels.terms}</a>
-    ${languageSelector(locale)}
-  </nav>
 </header>`;
 }
 
@@ -72,6 +67,7 @@ function footer(localeKey) {
     <a data-local-link href="${localHref(locale, "terms")}">${locale.labels.terms}</a>
     <a href="mailto:admin@jamdailytools.com">${locale.labels.contact}</a>
   </nav>
+  ${languageSelector(locale)}
   <div class="footer-copy">© <span data-current-year></span> JAM Daily Tools LLC. ${locale.labels.rights}</div>
 </div></footer>`;
 }

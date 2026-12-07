@@ -53,6 +53,14 @@ test("company and TourneySmith links match the selected locale", async () => {
     const localPrefix = `/${config.prefix}`;
     for (const page of pages) {
       const html = await readFile(fileFor(locale, page), "utf8");
+      const header = html.match(/<header[\s\S]*?<\/header>/)?.[0];
+      const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0];
+      assert.ok(header && footer, `${locale}/${page}`);
+      assert.deepEqual([...header.matchAll(/href="([^"]+)"/g)].map(match => match[1]), [localPrefix]);
+      assert.doesNotMatch(header, /data-language-select/);
+      assert.match(footer, /data-language-select/);
+      assert.ok(footer.includes(`href="${localPrefix}privacy"`));
+      assert.ok(footer.includes(`href="${localPrefix}terms"`));
       for (const match of html.matchAll(/data-local-link href="([^\"]+)"/g)) assert.ok(match[1].startsWith(localPrefix));
       for (const match of html.matchAll(/data-product-link href="([^\"]+)"/g)) assert.ok(match[1].startsWith(`https://tourneysmith.com/${config.prefix}`));
     }
