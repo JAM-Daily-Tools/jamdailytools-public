@@ -3,9 +3,7 @@ export default {
   prefix: "",
   labels: {
     language: "Language",
-    primaryNavigation: "Primary navigation",
     footerNavigation: "Footer navigation",
-    products: "Products",
     about: "About",
     privacy: "Privacy",
     terms: "Terms",

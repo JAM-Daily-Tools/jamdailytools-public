@@ -17,7 +17,9 @@ Assets serves the repository root with no production build step.
 
 Every page provides a visible selector, localized metadata, canonical URL, and
 reciprocal `hreflang`. Only company marketing may use the saved or browser
-language automatically. Privacy and Terms never redirect automatically.
+language automatically. The footer contains the language selector. Privacy
+and Terms never redirect automatically. Light and dark appearance follow
+the device setting.
 
 ## Legal boundary
 
